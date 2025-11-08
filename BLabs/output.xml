@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.14.0 on darwin)" generated="2025-11-08T03:53:53.154524" rpa="false" schemaversion="5">
+<suite id="s1" name="BLabs" source="/Users/oie/Desktop/Work/Robot Framework/BLabs">
+<suite id="s1-s1" name="Tests" source="/Users/oie/Desktop/Work/Robot Framework/BLabs/Tests">
+<suite id="s1-s1-s1" name="Search TC" source="/Users/oie/Desktop/Work/Robot Framework/BLabs/Tests/Search_TC.robot">
+<test id="s1-s1-s1-t1" name="Add item to the cart" line="8">
+<kw name="open_the_browser" owner="Common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:53:53.319138" level="INFO">Opening browser 'gc' to base url 'https://btech.com/en'.</msg>
+<arg>${MainURL}</arg>
+<arg>${browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-11-08T03:53:53.318985" elapsed="4.999447"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-11-08T03:53:58.322328" elapsed="0.834165"/>
+</kw>
+<status status="PASS" start="2025-11-08T03:53:53.318526" elapsed="5.838097"/>
+</kw>
+<kw name="Click on Search and type &quot;iphone16&quot;" owner="Common">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${search bar}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-11-08T03:53:59.157466" elapsed="0.357324"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:53:59.515214" level="INFO">Typing text 'iPhone 16' into text field '(//input[@data-testid="search-input"])[1]'.</msg>
+<arg>${search bar}</arg>
+<arg>${search input}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-08T03:53:59.514981" elapsed="0.167590"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:53:59.683257" level="INFO">Sending key(s) ('ENTER',) to (//input[@data-testid="search-input"])[1] element.</msg>
+<msg time="2025-11-08T03:53:59.981472" level="INFO">Pressing special key ENTER to element.</msg>
+<msg time="2025-11-08T03:53:59.981559" level="INFO">Releasing special key ENTER.</msg>
+<arg>${search bar}</arg>
+<arg>ENTER</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-11-08T03:53:59.682746" elapsed="0.306732"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>//a[@class="after:absolute after:inset-0 z-10"]</arg>
+<arg>20</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2025-11-08T03:53:59.989640" elapsed="0.014300"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>iPhone 16</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.004066" elapsed="0.917367"/>
+</kw>
+<arg>${search_input}</arg>
+<status status="PASS" start="2025-11-08T03:53:59.157032" elapsed="1.764717"/>
+</kw>
+<kw name="Get the exact search" owner="Common">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-11-08T03:54:00.923391" level="INFO">${xpath_item} = //a[@class="after:absolute after:inset-0 z-10"]</msg>
+<var>${xpath_item}</var>
+<arg>//a[@class="after:absolute after:inset-0 z-10"]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.923184" elapsed="0.000237"/>
+</kw>
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:54:00.929213" level="INFO">${list} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="bd02d25f4f03b00cad21ff7647936ad5", element="f.0099DF65D022A52AEE436E54085BD093.d.67713E787C251E560DC0B49FC494E606.e.95")&gt;, &lt;selenium.webdriv...</msg>
+<var>${list}</var>
+<arg>${xpath_item}</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.923528" elapsed="0.005718"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:54:00.940239" level="INFO">${txt} = Apple iPhone 16 , 128 GB , 8 GB , 5G , Single SIM - Blue</msg>
+<var>${txt}</var>
+<arg>${el}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.929680" elapsed="0.010605"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-11-08T03:54:00.940593" level="INFO">Item: Apple iPhone 16 , 128 GB , 8 GB , 5G , Single SIM - Blue</msg>
+<arg>Item: ${txt}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.940441" elapsed="0.000182"/>
+</kw>
+<kw name="Fetch From Left" owner="String">
+<msg time="2025-11-08T03:54:00.940791" level="INFO">${new_txt} = Apple iPhone 16 </msg>
+<var>${new_txt}</var>
+<arg>${txt}</arg>
+<arg>,</arg>
+<doc>Returns contents of the ``string`` before the first occurrence of ``marker``.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.940690" elapsed="0.000117"/>
+</kw>
+<kw name="Split String" owner="String">
+<msg time="2025-11-08T03:54:00.941296" level="INFO">${parts} = ['', ' iPhone 16 ']</msg>
+<var>${parts}</var>
+<arg>${new_txt}</arg>
+<arg>Apple</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.941060" elapsed="0.000254"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2025-11-08T03:54:00.941490" level="INFO">${model} = iPhone 16</msg>
+<var>${model}</var>
+<arg>${parts}[1]</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.941381" elapsed="0.000124"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;${model}&quot; == &quot;${search input}&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:54:00.942206" level="INFO">Clicking element '&lt;selenium.webdriver.remote.webelement.WebElement (session="bd02d25f4f03b00cad21ff7647936ad5", element="f.0099DF65D022A52AEE436E54085BD093.d.67713E787C251E560DC0B49FC494E606.e.95")&gt;'.</msg>
+<arg>${el}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.942058" elapsed="0.041744"/>
+</kw>
+<kw name="Exit For Loop" owner="BuiltIn">
+<msg time="2025-11-08T03:54:00.984051" level="INFO">Exiting for loop altogether.</msg>
+<doc>Stops executing the enclosing FOR loop.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.983959" elapsed="0.000203"/>
+</kw>
+<status status="PASS" start="2025-11-08T03:54:00.941598" elapsed="0.042594"/>
+</branch>
+<status status="PASS" start="2025-11-08T03:54:00.941567" elapsed="0.042658"/>
+</if>
+<var name="${el}">&lt;selenium.webdriver.remote.webelement.WebElement (session="bd02d25f4f03b00cad21ff7647936ad5", element="f.0099DF65D022A52AEE436E54085BD093.d.67713E787C251E560DC0B49FC494E606.e.95")&gt;</var>
+<status status="PASS" start="2025-11-08T03:54:00.929583" elapsed="0.054661"/>
+</iter>
+<var>${el}</var>
+<value>@{list}</value>
+<status status="PASS" start="2025-11-08T03:54:00.929340" elapsed="0.054934"/>
+</for>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${Assert image Xpath}</arg>
+<arg>20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-11-08T03:54:00.984343" elapsed="0.873014"/>
+</kw>
+<arg>${search_input}</arg>
+<status status="PASS" start="2025-11-08T03:54:00.922753" elapsed="0.934704"/>
+</kw>
+<kw name="Assert that the result has an image" owner="Common">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${Assert image Xpath}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-11-08T03:54:01.857894" elapsed="0.010321"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:54:01.873835" level="INFO">Current page contains element '(//img[@class="object-contain size-3xlarge laptop:max-h-none laptop:aspect-square laptop:h-[90%] laptop:w-[90%] rounded-small"])[1]'.</msg>
+<arg>${Assert image Xpath}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2025-11-08T03:54:01.868365" elapsed="0.005573"/>
+</kw>
+<status status="PASS" start="2025-11-08T03:54:01.857666" elapsed="0.016340"/>
+</kw>
+<kw name="Add To Cart" owner="Common">
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${Scroll Xpath}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2025-11-08T03:54:01.874360" elapsed="0.265058"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${Add_to_cart_btn}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-11-08T03:54:02.139660" elapsed="0.021647"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:54:02.161741" level="INFO">Clicking element '(//button[@data-slot="button"])[3]'.</msg>
+<arg>${Add_to_cart_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-08T03:54:02.161495" elapsed="0.050900"/>
+</kw>
+<status status="PASS" start="2025-11-08T03:54:01.874179" elapsed="0.338298"/>
+</kw>
+<kw name="Navigate to the Cart" owner="Common">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-11-08T03:54:02.212937" level="INFO">Clicking element '//a[@class="flex flex-col gap-3xsmall items-center text-xxsmall text-center"]'.</msg>
+<arg>${Cart_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-08T03:54:02.212815" elapsed="0.054617"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Subtotal</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-08T03:54:02.267549" elapsed="0.009900"/>
+</kw>
+<status status="PASS" start="2025-11-08T03:54:02.212639" elapsed="0.064878"/>
+</kw>
+<status status="PASS" start="2025-11-08T03:53:53.318126" elapsed="8.959526"/>
+</test>
+<status status="PASS" start="2025-11-08T03:53:53.179514" elapsed="9.098530"/>
+</suite>
+<status status="PASS" start="2025-11-08T03:53:53.178924" elapsed="9.099485"/>
+</suite>
+<status status="PASS" start="2025-11-08T03:53:53.159036" elapsed="9.119566"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="BLabs" id="s1" pass="1" fail="0" skip="0">BLabs</stat>
+<stat name="Tests" id="s1-s1" pass="1" fail="0" skip="0">BLabs.Tests</stat>
+<stat name="Search TC" id="s1-s1-s1" pass="1" fail="0" skip="0">BLabs.Tests.Search TC</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
